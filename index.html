@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صرح التاريخ - المنصة المتكاملة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: #f8f9fa;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .fancy-font { font-family: 'Reem Kufi', sans-serif; }
+        .gold-border { border-color: #c5a059; }
+        .bg-gold { background-color: #c5a059; }
+        .text-gold { color: #c5a059; }
+        
+        .premium-card {
+            background: white;
+            border-radius: 2.5rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .input-style {
+            background-color: #f0f2f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 0.9rem;
+            text-align: right;
+            font-size: 1rem;
+            width: 100%;
+            outline: none;
+            transition: all 0.3s ease;
+            color: #4a5568;
+        }
+        .input-style:focus {
+            background-color: #ffffff;
+            border-color: #c5a059;
+            box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.1);
+        }
+
+        .btn-gold {
+            background-color: #c5a059;
+            color: white;
+            font-weight: 700;
+            padding: 1rem;
+            border-radius: 1.2rem;
+            width: 100%;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+        }
+        .btn-gold:hover {
+            background-color: #b08d4a;
+            transform: translateY(-2px);
+        }
+
+        #notification-box {
+            display: none; position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); z-index: 1000;
+            background: white; padding: 2.5rem; border-radius: 2.5rem;
+            box-shadow: 0 0 60px rgba(0,0,0,0.15); border: 2px solid #c5a059;
+            text-align: center; min-width: 320px; animation: popUp 0.4s;
+        }
+        @keyframes popUp { from { opacity: 0; scale: 0.5; } to { opacity: 1; scale: 1; } }
+        .overlay { display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.7); z-index: 999; backdrop-filter: blur(10px); }
+        
+        video { border-radius: 1.5rem; width: 100%; max-height: 400px; background: black; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" class="overlay"></div>
+    <div id="notification-box">
+        <div id="notif-icon" class="text-7xl mb-4">🏛️</div>
+        <h3 id="notif-title" class="text-3xl font-bold fancy-font mb-2 text-gray-800"></h3>
+        <p id="notif-desc" class="text-gray-500 text-lg"></p>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <nav class="bg-white/90 backdrop-blur-md py-4 px-8 sticky top-0 z-50 border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4 cursor-pointer" onclick="location.reload()">
+                <div class="bg-gold text-white w-10 h-10 flex items-center justify-center rounded-xl font-bold text-xl shadow-lg">ص</div>
+                <h1 class="text-xl font-bold fancy-font text-gray-800">صرح التاريخ</h1>
+            </div>
+            <div id="nav-btns" class="flex gap-4 items-center">
+                <button id="teacher-nav-btn" onclick="showSection('teacher-login')" class="text-sm font-bold text-gray-400 hover:text-gold transition-colors">بوابة المعلم</button>
+                <button onclick="logout()" id="logout-btn" class="hidden text-sm bg-red-50 text-red-500 px-6 py-2 rounded-xl hover:bg-red-500 hover:text-white transition-all font-bold">خروج</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-4 mt-4">
+        
+        <!-- قسم اختيار الدخول -->
+        <section id="entry-section" class="py-8">
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold fancy-font mb-4 text-gray-800">صرح التاريخ التعليمي</h2>
+                <p class="text-gray-400 text-lg">بوابتك للتميز في التاريخ بجميع المراحل</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div onclick="showSection('student-choice')" class="premium-card text-center cursor-pointer hover:shadow-2xl hover:-translate-y-2 transition-all border-t-8 gold-border group">
+                    <div class="w-24 h-24 bg-gold/5 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                        <span class="text-5xl">👨‍🎓</span>
+                    </div>
+                    <h3 class="text-2xl font-bold fancy-font text-gray-800">بوابة الطالب</h3>
+                    <p class="text-gray-400 mt-2">ادخل لمشاهدة دروسك واختباراتك</p>
+                </div>
+                <div onclick="showSection('teacher-login')" class="premium-card text-center cursor-pointer hover:shadow-2xl hover:-translate-y-2 transition-all border-t-8 border-gray-800 group">
+                    <div class="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                        <span class="text-5xl">👨‍🏫</span>
+                    </div>
+                    <h3 class="text-2xl font-bold fancy-font text-gray-800">بوابة المعلم</h3>
+                    <p class="text-gray-400 mt-2">إدارة المحتوى والطلاب</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- اختيار الطالب: دخول أو إنشاء حساب -->
+        <section id="student-choice" class="hidden animate-in fade-in duration-500">
+            <div class="premium-card text-center">
+                <h2 class="text-3xl font-bold mb-8 fancy-font text-gray-800">أهلاً بك يا بطل</h2>
+                <div class="space-y-4">
+                    <button onclick="showSection('student-login')" class="btn-gold">تسجيل الدخول</button>
+                    <button onclick="showSection('student-register')" class="w-full bg-gray-100 text-gray-700 font-bold py-4 rounded-2xl hover:bg-gray-200 transition-all">إنشاء حساب جديد</button>
+                    <button onclick="showSection('entry-section')" class="w-full text-gray-400 text-sm mt-4">رجوع</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- تسجيل حساب طالب جديد -->
+        <section id="student-register" class="hidden animate-in fade-in duration-500">
+            <div class="premium-card">
+                <h2 class="text-2xl font-bold mb-6 text-center fancy-font text-gray-800">إنشاء حساب طالب</h2>
+                <div class="space-y-4">
+                    <input type="text" id="reg-name" class="input-style" placeholder="الاسم رباعي">
+                    <input type="tel" id="reg-phone" class="input-style" placeholder="رقم الهاتف">
+                    <input type="tel" id="reg-parent-phone" class="input-style" placeholder="رقم هاتف ولي الأمر">
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <select id="reg-stage" class="input-style" onchange="updateGrades()">
+                            <option value="">المرحلة الدراسية</option>
+                            <option value="ابتدائي">الابتدائية</option>
+                            <option value="إعدادي">الإعدادية</option>
+                            <option value="ثانوي">الثانوية</option>
+                        </select>
+                        <select id="reg-grade" class="input-style">
+                            <option value="">الصف الدراسي</option>
+                        </select>
+                    </div>
+
+                    <input type="password" id="reg-pass" class="input-style" placeholder="كلمة المرور">
+                    <button onclick="studentRegister()" class="btn-gold mt-2">إنشاء الحساب</button>
+                    <button onclick="showSection('student-choice')" class="w-full text-gray-400 text-sm font-bold mt-4 block text-center">رجوع</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- تسجيل دخول الطالب -->
+        <section id="student-login" class="hidden animate-in fade-in duration-500">
+            <div class="premium-card">
+                <h2 class="text-2xl font-bold mb-6 text-center fancy-font text-gray-800">تسجيل الدخول</h2>
+                <div class="space-y-4">
+                    <input type="tel" id="login-phone" class="input-style" placeholder="رقم الهاتف">
+                    <input type="password" id="login-pass" class="input-style" placeholder="كلمة المرور">
+                    <button onclick="studentLogin()" class="btn-gold mt-2">دخول</button>
+                    <button onclick="showSection('student-choice')" class="w-full text-gray-400 text-sm font-bold mt-4 block text-center">رجوع</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- بوابة المعلم -->
+        <section id="teacher-login" class="hidden animate-in fade-in duration-500">
+            <div class="premium-card">
+                <h2 class="text-2xl font-bold mb-6 text-center fancy-font text-gray-800">بوابة المعلم</h2>
+                <div class="space-y-4">
+                    <input type="password" id="tea-pass" class="input-style" placeholder="كلمة السر">
+                    <button onclick="teacherLogin()" class="w-full bg-gray-800 text-white font-bold py-4 rounded-2xl">دخول</button>
+                    <button onclick="showSection('entry-section')" class="w-full text-gray-400 text-sm block text-center">رجوع</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- لوحة تحكم الطالب -->
+        <section id="student-dash" class="hidden">
+            <div class="flex flex-col gap-6">
+                <div class="bg-white p-8 rounded-[2rem] shadow-sm border-r-8 gold-border">
+                    <h2 id="welcome-msg" class="text-2xl font-bold text-gray-800 mb-2"></h2>
+                    <p class="text-gray-400" id="student-info-display"></p>
+                </div>
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-8 rounded-[2rem] shadow-sm">
+                        <h2 class="text-2xl font-bold mb-6 text-gray-800">🎥 المحاضرات</h2>
+                        <div id="student-video-list" class="space-y-4"></div>
+                    </div>
+                    <div class="bg-white p-8 rounded-[2rem] shadow-sm">
+                        <h2 class="text-2xl font-bold mb-6 text-gray-800">📝 الاختبارات</h2>
+                        <div id="student-exams-list" class="space-y-4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- لوحة تحكم المعلم -->
+        <section id="teacher-dash" class="hidden">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-[2rem] shadow-xl border-t-8 gold-border">
+                    <h2 class="text-2xl font-bold mb-6 flex justify-between items-center">
+                        <span>👥 الطلاب</span>
+                        <span id="student-count" class="bg-gold/10 text-gold text-xs px-3 py-1 rounded-full">0</span>
+                    </h2>
+                    <div id="students-list" class="space-y-4 max-h-[600px] overflow-y-auto pr-2"></div>
+                </div>
+                <div class="bg-white p-8 rounded-[2rem] shadow-xl border-t-8 border-green-500">
+                    <h2 class="text-2xl font-bold mb-6">🎥 رفع محاضرة</h2>
+                    <div class="space-y-4">
+                        <input type="text" id="lecture-title" class="input-style" placeholder="عنوان المحاضرة">
+                        <input type="file" id="lecture-file" accept="video/*" class="hidden" onchange="updateFileName()">
+                        <label for="lecture-file" class="w-full bg-gray-50 border-2 border-dashed border-gray-200 p-6 rounded-2xl flex flex-col items-center cursor-pointer hover:border-gold">
+                            <span id="file-name-text" class="text-gray-400 text-sm">اختر ملف الفيديو</span>
+                        </label>
+                        <button onclick="uploadLecture()" class="w-full bg-green-500 text-white font-bold py-3 rounded-xl shadow-lg">نشر الآن</button>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-[2rem] shadow-xl border-t-8 border-gray-800">
+                    <h2 class="text-2xl font-bold mb-6">📝 إضافة اختبار</h2>
+                    <div class="space-y-4">
+                        <input type="text" id="ex-title" class="input-style" placeholder="عنوان الاختبار">
+                        <textarea id="ex-question" class="input-style h-24" placeholder="السؤال"></textarea>
+                        <input type="text" id="ex-answer" class="input-style" placeholder="الإجابة الصحيحة">
+                        <button onclick="addExam()" class="btn-gold">إضافة</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // دالة لجلب البيانات والتأكد من أنها مصفوفات
+        function getStorageData(key) {
+            const data = localStorage.getItem(key);
+            try {
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        let students = getStorageData('students');
+        let exams = getStorageData('exams');
+        let lectures = getStorageData('lectures');
+        let currentUser = null;
+
+        const gradesData = {
+            "ابتدائي": ["الصف الأول", "الصف الثاني", "الصف الثالث", "الصف الرابع", "الصف الخامس", "الصف السادس"],
+            "إعدادي": ["الصف الأول الإعدادي", "الصف الثاني الإعدادي", "الصف الثالث الإعدادي"],
+            "ثانوي": ["الصف الأول الثانوي", "الصف الثاني الثانوي", "الصف الثالث الثانوي"]
+        };
+
+        function showSection(id) {
+            document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showNotif(title, desc, icon) {
+            document.getElementById('notif-title').innerText = title;
+            document.getElementById('notif-desc').innerText = desc;
+            document.getElementById('notif-icon').innerText = icon;
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('notification-box').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+                document.getElementById('notification-box').style.display = 'none';
+            }, 3000);
+        }
+
+        function updateGrades() {
+            const stage = document.getElementById('reg-stage').value;
+            const gradeSelect = document.getElementById('reg-grade');
+            gradeSelect.innerHTML = '<option value="">الصف الدراسي</option>';
+            if (stage && gradesData[stage]) {
+                gradesData[stage].forEach(g => {
+                    const opt = document.createElement('option');
+                    opt.value = g; opt.innerText = g;
+                    gradeSelect.appendChild(opt);
+                });
+            }
+        }
+
+        function studentRegister() {
+            const name = document.getElementById('reg-name').value;
+            const phone = document.getElementById('reg-phone').value;
+            const pPhone = document.getElementById('reg-parent-phone').value;
+            const stage = document.getElementById('reg-stage').value;
+            const grade = document.getElementById('reg-grade').value;
+            const pass = document.getElementById('reg-pass').value;
+
+            if(!name || !phone || !pPhone || !stage || !grade || !pass) return alert("يرجى إكمال جميع البيانات");
+            
+            // تحديث المصفوفة من التخزين قبل الإضافة
+            students = getStorageData('students');
+            if(students.find(s => s.phone === phone)) return alert("هذا الرقم مسجل مسبقاً");
+
+            const newStudent = { name, phone, pPhone, stage, grade, pass, score: 0, status: 'pending' };
+            students.push(newStudent);
+            localStorage.setItem('students', JSON.stringify(students));
+            
+            showNotif("تم إنشاء الحساب", "بانتظار تفعيل المعلم لحسابك لتمكن من الدخول", "⏳");
+            showSection('student-choice');
+        }
+
+        function studentLogin() {
+            const phone = document.getElementById('login-phone').value;
+            const pass = document.getElementById('login-pass').value;
+            
+            students = getStorageData('students');
+            const student = students.find(s => s.phone === phone && s.pass === pass);
+            
+            if(!student) return alert("بيانات الدخول غير صحيحة");
+            if(student.status === 'pending') return showNotif("الحساب غير نشط", "يرجى انتظار تفعيل الحساب من قبل المعلم", "🔒");
+
+            currentUser = student;
+            document.getElementById('welcome-msg').innerText = `أهلاً بك يا ${student.name.split(' ')[0]}`;
+            document.getElementById('student-info-display').innerText = `${student.stage} - ${student.grade}`;
+            document.getElementById('logout-btn').classList.remove('hidden');
+            document.getElementById('teacher-nav-btn').classList.add('hidden');
+            showSection('student-dash');
+            renderStudentContent();
+        }
+
+        function teacherLogin() {
+            if(document.getElementById('tea-pass').value === "p1p2p3p4") {
+                showSection('teacher-dash');
+                document.getElementById('logout-btn').classList.remove('hidden');
+                document.getElementById('teacher-nav-btn').classList.add('hidden');
+                renderTeacherDash();
+            } else { alert("كلمة السر خطأ"); }
+        }
+
+        function renderTeacherDash() {
+            // تحديث البيانات من التخزين المحلي أولاً
+            students = getStorageData('students');
+            const list = document.getElementById('students-list');
+            const countDisplay = document.getElementById('student-count');
+            
+            countDisplay.innerText = students.length;
+
+            if (students.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-10 opacity-50">
+                        <span class="text-5xl block mb-4">🏜️</span>
+                        <p>لا يوجد طلاب مسجلين حالياً</p>
+                    </div>`;
+                return;
+            }
+
+            list.innerHTML = students.map((s, idx) => `
+                <div class="p-5 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-start mb-2">
+                        <p class="font-bold text-gray-800">${s.name}</p>
+                        <span class="text-[10px] bg-gray-200 px-2 py-1 rounded-md text-gray-600">${s.grade}</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-1">المرحلة: ${s.stage}</p>
+                    <p class="text-xs text-gray-400">📱 ${s.phone} | 👨‍👩‍👦 ${s.pPhone}</p>
+                    <div class="mt-4 flex gap-2">
+                        ${s.status === 'pending' ? 
+                            `<button onclick="approveStudent(${idx})" class="flex-1 bg-gold text-white py-2 rounded-xl text-xs font-bold hover:bg-gold/90">تفعيل الحساب</button>` : 
+                            `<span class="flex-1 text-center text-green-600 bg-green-50 py-2 rounded-xl text-xs font-bold border border-green-100">نشط الآن ✅</span>`
+                        }
+                        <button onclick="deleteStudent(${idx})" class="px-4 bg-red-50 text-red-500 py-2 rounded-xl text-xs hover:bg-red-500 hover:text-white transition-colors">حذف</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function approveStudent(idx) {
+            students[idx].status = 'active';
+            localStorage.setItem('students', JSON.stringify(students));
+            renderTeacherDash();
+            showNotif("تم التفعيل", "يمكن للطالب الدخول الآن", "✅");
+        }
+
+        function deleteStudent(idx) {
+            if(confirm("هل أنت متأكد من حذف هذا الطالب نهائياً؟")) {
+                students.splice(idx, 1);
+                localStorage.setItem('students', JSON.stringify(students));
+                renderTeacherDash();
+            }
+        }
+
+        function updateFileName() {
+            const f = document.getElementById('lecture-file').files[0];
+            if(f) document.getElementById('file-name-text').innerText = f.name;
+        }
+
+        function uploadLecture() {
+            const title = document.getElementById('lecture-title').value;
+            const file = document.getElementById('lecture-file').files[0];
+            if(!title || !file) return alert("أكمل بيانات المحاضرة");
+
+            const reader = new FileReader();
+            showNotif("جاري الرفع", "يرجى الانتظار...", "⏳");
+            reader.onload = (e) => {
+                lectures = getStorageData('lectures');
+                lectures.push({ title, videoData: e.target.result, date: new Date().toLocaleDateString('ar-EG') });
+                localStorage.setItem('lectures', JSON.stringify(lectures));
+                showNotif("تم النشر", "المحاضرة متاحة للطلاب", "🎬");
+                document.getElementById('lecture-title').value = '';
+                document.getElementById('lecture-file').value = '';
+                document.getElementById('file-name-text').innerText = "اختر ملف الفيديو";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function addExam() {
+            const title = document.getElementById('ex-title').value;
+            const ques = document.getElementById('ex-question').value;
+            const ans = document.getElementById('ex-answer').value;
+            if(!title || !ques || !ans) return alert("أكمل البيانات");
+            
+            exams = getStorageData('exams');
+            exams.push({ title, ques, ans });
+            localStorage.setItem('exams', JSON.stringify(exams));
+            
+            showNotif("تم الإضافة", "تم نشر الاختبار بنجاح", "📝");
+            document.getElementById('ex-title').value = '';
+            document.getElementById('ex-question').value = '';
+            document.getElementById('ex-answer').value = '';
+        }
+
+        function renderStudentContent() {
+            lectures = getStorageData('lectures');
+            exams = getStorageData('exams');
+
+            const vList = document.getElementById('student-video-list');
+            vList.innerHTML = lectures.map(l => `
+                <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                    <p class="font-bold mb-3">${l.title}</p>
+                    <video controls src="${l.videoData}"></video>
+                </div>
+            `).join('') || '<p class="text-gray-400 text-center py-6">لا توجد محاضرات حالياً</p>';
+
+            const eList = document.getElementById('student-exams-list');
+            eList.innerHTML = exams.map((ex, idx) => `
+                <div class="flex justify-between items-center p-5 bg-gray-50 rounded-2xl border border-gray-100">
+                    <p class="font-bold text-gray-700">${ex.title}</p>
+                    <button onclick="takeExam(${idx})" class="bg-gold text-white px-6 py-2 rounded-xl text-sm font-bold shadow-sm">بدء الاختبار</button>
+                </div>
+            `).join('') || '<p class="text-gray-400 text-center py-6">لا توجد اختبارات حالياً</p>';
+        }
+
+        function takeExam(idx) {
+            const ans = prompt(exams[idx].ques);
+            if(ans !== null && ans.trim() === exams[idx].ans.trim()) {
+                showNotif("بطل!", "إجابة صحيحة، أحسنت", "🌟");
+            } else if(ans !== null) {
+                showNotif("للأسف", "إجابة خاطئة، حاول مرة أخرى", "❌");
+            }
+        }
+
+        function logout() { location.reload(); }
+    </script>
+</body>
+</html>
